@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La liste de Noël de Liam</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B08D3E' d='m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6Z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="etoile" viewBox="0 0 24 24"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6Z"/></symbol>
+  </svg>
+
+  <main class="page">
+    <header class="entete">
+      <svg class="houx" width="64" height="40" viewBox="0 0 64 40" aria-hidden="true">
+        <path d="M32 22c-6-10-16-13-24-11 4 3 4 8 1 11 7 1 15 3 23 0Z" fill="#1F3D2B"/>
+        <path d="M32 22c6-10 16-13 24-11-4 3-4 8-1 11-7 1-15 3-23 0Z" fill="#2E5A3F"/>
+        <circle cx="28" cy="24" r="4.5" fill="#A3262A"/>
+        <circle cx="36" cy="24" r="4.5" fill="#A3262A"/>
+        <circle cx="32" cy="29" r="4.5" fill="#B8343A"/>
+      </svg>
+      <div class="surtitre">Noël 2026</div>
+      <h1>La liste de Noël de Liam</h1>
+      <div class="filet" aria-hidden="true"><span></span><svg width="14" height="14"><use href="#etoile"/></svg><span></span></div>
+      <p class="intro">Choisissez un cadeau, suivez le lien pour le voir en boutique, puis réservez-le avec votre prénom&nbsp;: il apparaîtra comme réservé pour tous les autres.</p>
+      <div class="legende">
+        <span><svg width="15" height="15" class="etoile"><use href="#etoile"/></svg>Ses grands favoris</span>
+        <span><span class="pastille">Réservé</span>Déjà offert par quelqu'un</span>
+      </div>
+    </header>
+
+    <section class="filtres no-print" aria-label="Filtres">
+      <div class="budgets" role="group" aria-label="Budget">
+        <span class="filtres-titre">Budget</span>
+      </div>
+      <label class="budget-liste">
+        <span class="filtres-titre">Budget</span>
+        <select id="budget-select"></select>
+      </label>
+      <label class="dispo">
+        <input type="checkbox" id="seulement-dispo">
+        Uniquement les cadeaux non réservés
+      </label>
+    </section>
+    <div class="compte no-print" id="compte" aria-live="polite"></div>
+    <div class="alerte no-print" id="alerte" hidden></div>
+
+    <div class="grille" id="grille"></div>
+    <p class="vide" id="vide" hidden>Aucun cadeau dans cette gamme de prix pour l'instant.</p>
+
+    <footer class="merci">Merci, et joyeux Noël&nbsp;!</footer>
+  </main>
+
+  <dialog id="fenetre" aria-labelledby="fenetre-nom">
+    <form id="formulaire" method="dialog">
+      <div class="fenetre-haut">
+        <div class="vignette"><img id="fenetre-img" alt=""></div>
+        <div>
+          <div class="surtitre">Réserver ce cadeau</div>
+          <div class="fenetre-nom" id="fenetre-nom"></div>
+          <div class="fenetre-prix" id="fenetre-prix"></div>
+        </div>
+      </div>
+      <label for="prenom">Votre prénom</label>
+      <input id="prenom" name="prenom" autocomplete="given-name" maxlength="60" required placeholder="Ex. Mamie Josette">
+      <p class="aide">Votre prénom ne sera visible que par les parents de Liam. Les autres verront simplement «&nbsp;réservé&nbsp;».</p>
+      <p class="erreur" id="fenetre-erreur" hidden></p>
+      <div class="fenetre-boutons">
+        <button type="button" class="btn btn-contour" id="annuler">Annuler</button>
+        <button type="submit" class="btn btn-rouge" id="confirmer">Confirmer la réservation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="cadeaux.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
